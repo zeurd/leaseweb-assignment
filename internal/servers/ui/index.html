@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#18332a">
+    <title>Leaseweb Server Catalogue</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#catalogue">Skip to catalogue</a>
+    <header class="topbar">
+      <div class="brand" aria-label="Leaseweb Server Catalogue">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>Leaseweb</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-context">Server Catalogue</span>
+      </div>
+      <div class="topbar-actions">
+        <p id="dataset-state" class="dataset-state" aria-live="polite">Loading catalogue</p>
+        <label class="import-button" for="csv-file">
+          <span>Import CSV</span>
+          <input id="csv-file" type="file" accept=".csv,text/csv">
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Dedicated servers</p>
+          <h1 id="page-title">Find the right server</h1>
+        </div>
+        <p id="summary" class="summary">Preparing server inventory</p>
+      </section>
+
+      <section class="filter-band" aria-label="Server filters">
+        <div class="filter-band-heading">
+          <h2>Filters</h2>
+          <button id="reset-filters" class="reset-button" type="button">Reset</button>
+        </div>
+
+        <div class="filter-grid">
+          <fieldset class="storage-filter">
+            <legend>Storage</legend>
+            <div class="range-values" aria-live="polite">
+              <output id="storage-min-value">0 GB</output>
+              <span>to</span>
+              <output id="storage-max-value">72 TB</output>
+            </div>
+            <div class="range-stack">
+              <input id="storage-min" type="range" min="0" max="11" value="0" step="1" aria-label="Minimum storage">
+              <input id="storage-max" type="range" min="0" max="11" value="11" step="1" aria-label="Maximum storage">
+            </div>
+          </fieldset>
+
+          <label class="select-filter" for="hdd-type">
+            <span>Hard disk type</span>
+            <select id="hdd-type">
+              <option value="">Any type</option>
+            </select>
+          </label>
+
+          <label class="select-filter" for="location">
+            <span>Location</span>
+            <select id="location">
+              <option value="">All locations</option>
+            </select>
+          </label>
+
+          <fieldset class="ram-filter">
+            <legend>RAM</legend>
+            <div id="ram-options" class="ram-options"></div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section id="catalogue" class="catalogue" aria-labelledby="catalogue-title">
+        <div class="catalogue-toolbar">
+          <div>
+            <p class="eyebrow">Available inventory</p>
+            <h2 id="catalogue-title">Servers</h2>
+          </div>
+          <div class="catalogue-actions">
+            <label class="rows-select" for="sort">
+              <span>Sort</span>
+              <select id="sort">
+                <option value="id:asc">Default</option>
+                <option value="price:asc">Price: low to high</option>
+                <option value="price:desc">Price: high to low</option>
+                <option value="storage:desc">Storage: high to low</option>
+                <option value="storage:asc">Storage: low to high</option>
+              </select>
+            </label>
+            <label class="rows-select" for="page-size">
+              <span>Rows</span>
+              <select id="page-size">
+                <option value="25">25</option>
+                <option value="50" selected>50</option>
+                <option value="100">100</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p id="request-status" class="request-status" aria-live="polite"></p>
+
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Server</th>
+                <th scope="col">RAM</th>
+                <th scope="col">Storage</th>
+                <th scope="col">Disk</th>
+                <th scope="col">Location</th>
+                <th scope="col" class="price-column">Price</th>
+              </tr>
+            </thead>
+            <tbody id="server-rows"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state" hidden>
+            <strong>No servers found</strong>
+            <span>Adjust the filters or import a CSV.</span>
+          </div>
+        </div>
+
+        <nav class="pagination" aria-label="Server pagination">
+          <button id="previous-page" type="button">Previous</button>
+          <p id="page-status">Page 1</p>
+          <button id="next-page" type="button">Next</button>
+        </nav>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
